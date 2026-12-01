@@ -20,9 +20,9 @@ on your PC.
 |---|---|
 | ![Main window](screenshots/main.png) | ![Summary](screenshots/summary.png) |
 
-| Live Stats — where a running SQL is spending its time | |
+| Live Stats — where a running SQL is spending its time | Explain Plan — the estimated plan, without running the SQL |
 |---|---|
-| ![Live Stats](screenshots/live-stats.png) | |
+| ![Live Stats](screenshots/live-stats.png) | ![Explain Plan](screenshots/explain-plan.png) |
 
 | Session statistics (V$MYSTAT delta) | The plan it actually ran |
 |---|---|
@@ -72,9 +72,11 @@ The screenshots show test tables on a local test database.
   so bind peeking and cursor sharing behave as in production.
 - **Session commands** — a `<Commands>` block (`ALTER SESSION …`, anonymous PL/SQL blocks) before the SQL runs before the test SQL, one after
   the SQL runs after the measuring — in the same session, and they stay with the result.
+- **Plan without running** (1.2.3+) — Plan in the Script sub-tab reads the estimated plan with `EXPLAIN PLAN` (`ALTER SESSION` of
+  `<Commands>` applied, variables as typed binds) and shows it in the Explain Plan sub-tab, next to the plan that ran.
 - **Live Stats** (1.1.0+) — while a SQL of tens of seconds or minutes runs, each Refresh shows the state of the run session and
   its PX servers (also on other RAC instances), read statistics as total, change and per second, the progress of long operations and,
-  with Diagnostics Pack, the plan line each session is on and the time spent per plan line so far. Sessions are grouped per instance,
+  with Diagnostics Pack, the plan line each session is on and the time spent so far on every line of the plan (1.2.3+: the whole plan, in plan order). Sessions are grouped per instance,
   and a line at the top shows how long each query took. Next to elapsed, the DB time of the run session and its PX servers (1.2.1+).
 - **Steps as tabs** — every change gets its own tab with a memo and a note; tabs are grouped into tasks. Scripts,
   notes and results are saved automatically.
