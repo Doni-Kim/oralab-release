@@ -72,7 +72,7 @@ The screenshots show test tables on a local test database.
   so bind peeking and cursor sharing behave as in production.
 - **Session commands** — a `<Commands>` block (`ALTER SESSION …`, anonymous PL/SQL blocks) before the SQL runs before the test SQL, one after
   the SQL runs after the measuring — in the same session, and they stay with the result.
-- **Plan without running** (1.2.3+) — Plan in the Script sub-tab reads the estimated plan with `EXPLAIN PLAN` (`ALTER SESSION` of
+- **Plan without running** (1.2.3+) — Plan (F5) in the Script sub-tab reads the estimated plan with `EXPLAIN PLAN` (`ALTER SESSION` of
   `<Commands>` applied, variables as typed binds) and shows it in the Explain Plan sub-tab, next to the plan that ran.
 - **Live Stats** (1.1.0+) — while a SQL of tens of seconds or minutes runs, each Refresh shows the state of the run session and
   its PX servers (also on other RAC instances), read statistics as total, change and per second, the progress of long operations and,
