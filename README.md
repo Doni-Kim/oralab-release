@@ -74,7 +74,7 @@ The screenshots show test tables on a local test database.
   the SQL runs after the measuring — in the same session, and they stay with the result.
 - **Plan without running** (1.2.3+) — Plan (F5) in the Script sub-tab reads the estimated plan with `EXPLAIN PLAN` (`ALTER SESSION` of
   `<Commands>` applied, variables as typed binds) and shows it in the Explain Plan sub-tab, next to the plan that ran.
-- **Live Stats** (1.1.0+) — while a SQL of tens of seconds or minutes runs, each Refresh shows the state of the run session and
+- **Live Stats** (1.1.0+) — while a SQL of tens of seconds or minutes runs, each Refresh (Ctrl+R) shows the state of the run session and
   its PX servers (also on other RAC instances), read statistics as total, change and per second, the progress of long operations and,
   with Diagnostics Pack, the plan line each session is on and the time spent so far on every line of the plan (1.2.3+: the whole plan, in plan order). Sessions are grouped per instance,
   and a line at the top shows how long each query took. Next to elapsed, the DB time of the run session and its PX servers (1.2.1+).
@@ -84,6 +84,8 @@ The screenshots show test tables on a local test database.
   table with what went down and up, waits, and statistics. Save the comparison as Excel (with a chart), PDF or HTML.
 - **SQLID → Tab** — brings a statement from the cursor cache (or AWR) into a tab together with bind values: those of its
   slowest SQL Monitor run, else the cursor cache capture (another child's when the chosen one has none), else AWR.
+  A tab from the cursor cache shows in its Summary, before it is run, what each plan of the SQL_ID did in production — when the QC
+  finished, the DB time of the QC and every PX server, and the resources summed over all nodes (1.2.4+).
 - **Bind Variables** — every set of bind values of a SQL_ID (SQL Monitor runs, cursor cache, AWR) in a list; open it in a new tab as
   declared variables or as literals.
 - **SQLID History** — what AWR kept about one SQL_ID, in a separate window: its plans with per-execution figures (best and
