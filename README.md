@@ -40,7 +40,7 @@ on your PC.
 |---|---|
 | ![Tuning Advisor](screenshots/tuning-advisor.png) | ![Compare metrics](screenshots/compare-metrics.png) |
 
-| Compare — two plans in one table | SQLID Compare — two SQL_IDs from the cursor cache or AWR |
+| Compare — two plans side by side, per table and index | SQLID Compare — two SQL_IDs from the cursor cache or AWR |
 |---|---|
 | ![Compare plan](screenshots/compare-plan.png) | ![SQLID Compare](screenshots/sqlid-compare.png) |
 
@@ -80,8 +80,8 @@ The screenshots show test tables on a local test database.
   and a line at the top shows how long each query took. Next to elapsed, the DB time of the run session and its PX servers (1.2.1+).
 - **Steps as tabs** — every change gets its own tab with a memo and a note; tabs are grouped into tasks. Scripts,
   notes and results are saved automatically.
-- **Compare** — two tabs, or two SQL_IDs from the cursor cache or AWR: metrics per execution, both plans merged into one
-  table with what went down and up, waits, and statistics. Save the comparison as Excel (with a chart), PDF or HTML.
+- **Compare** — two tabs, or two SQL_IDs from the cursor cache or AWR: metrics per execution, both plans side by side
+  for each table and index (1.2.6+ — or merged line by line) with what went down and up, waits, and statistics. Save the comparison as Excel (with a chart), PDF or HTML.
 - **SQLID → Tab** — brings a statement from the cursor cache (or AWR) into a tab together with bind values: those of its
   slowest SQL Monitor run, else the cursor cache capture (another child's when the chosen one has none), else AWR.
   The new tab shows in its Summary, before it is run, what each plan of the SQL_ID did in production — when the QC
