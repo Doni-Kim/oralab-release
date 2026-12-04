@@ -104,7 +104,7 @@ The screenshots show test tables on a local test database.
 - **Sequence cache refills** (1.0.8+) — line 34 of the statistics shows the time the statement spent refilling sequence
   caches. It appears only when it adds up to 1 ms or more — a sign of a small cache or `NOCACHE`.
 - **Also** — ASH by plan line (with the wait events of each line), SQL Monitor report, Query Block Registry, optimizer environment, plan line colours,
-  Beautify (spaces and line breaks only — one column per line, or Aligned with clause names in a left column and the columns packed onto a line, 1.2.7+), Excel, PDF and HTML of a single tab, 12 themes.
+  Beautify (spaces and line breaks only — one column per line, or Aligned with clause names in a left column and the columns packed onto a line, 1.2.7+), Excel, PDF and HTML of a single tab (with the sections you choose, 1.2.8+), 12 themes.
 
 The bundled user guide has the details, with screenshots, in English and Korean.
 
