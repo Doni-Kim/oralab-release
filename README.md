@@ -93,7 +93,9 @@ The screenshots show test tables on a local test database.
   worst marked), bind values per snapshot, the trend with plan changes, ASH, past SQL Monitor reports, the optimizer
   environment and an AWR SQL report — and Excel, PDF or HTML of it all. Plan Fix loads a plan from AWR as a baseline (text only).
 - **Objects** — the tables of the executed plan, all their indexes (the ones the plan used are marked) and the statistics
-  of the predicate columns: NDV, histogram, low and high values, compression, In-Memory, partitions.
+  of the predicate columns: NDV, histogram, low and high values, compression, In-Memory, partitions. Views the SQL read
+  come first — nested ones indented, whether each was merged, and their definitions (1.2.10+).
+- **Expanded SQL** — the SQL with its views expanded by `DBMS_UTILITY.EXPAND_SQL_TEXT`: the joins and filters hidden in views on one page (1.2.10+).
 - **Plan Fix** — a ready-to-review script that pins the plan of a tab with a SQL Patch, a SQL Plan Baseline or a SQL Profile
   (the profile also covers statements that differ only in literals).
   OraLab shows it; it never runs it.
