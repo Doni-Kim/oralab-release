@@ -32,7 +32,7 @@ on your PC.
 |---|---|
 | ![Bind Variables](screenshots/bind-variables.png) | ![SQL Monitor](screenshots/sql-monitor.png) |
 
-| Objects — tables, indexes, predicate columns | Plan Fix — SQL Patch, baseline and SQL Profile script |
+| Objects — views, tables, clusters, attribute clustering, zone maps, indexes, predicate columns, sequences | Plan Fix — SQL Patch, baseline and SQL Profile script |
 |---|---|
 | ![Objects](screenshots/objects.png) | ![Plan Fix](screenshots/plan-fix.png) |
 
@@ -94,7 +94,9 @@ The screenshots show test tables on a local test database.
   environment and an AWR SQL report — and Excel, PDF or HTML of it all. Plan Fix loads a plan from AWR as a baseline (text only).
 - **Objects** — the tables of the executed plan, all their indexes (the ones the plan used are marked) and the statistics
   of the predicate columns: NDV, histogram, low and high values, compression, In-Memory, partitions. Views the SQL read
-  come first — nested ones indented, whether each was merged, and their definitions (1.2.10+).
+  come first — nested ones indented, whether each was merged, and their definitions (1.2.10+). Tables in an index or hash
+  cluster come with their cluster and cluster index, attribute clustering and zone maps are shown, and the sequences the SQL
+  uses with their cache size (1.2.11+).
 - **Expanded SQL** — the SQL with its views expanded by `DBMS_UTILITY.EXPAND_SQL_TEXT`: the joins and filters hidden in views on one page (1.2.10+).
 - **Plan Fix** — a ready-to-review script that pins the plan of a tab with a SQL Patch, a SQL Plan Baseline or a SQL Profile
   (the profile also covers statements that differ only in literals).
