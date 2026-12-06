@@ -67,7 +67,7 @@ The screenshots show test tables on a local test database.
   every row and prints the session statistic deltas (V$MYSTAT, PX slaves included), the wait events, the V$SQL figures and
   `DBMS_XPLAN.DISPLAY_CURSOR` with actual row counts, times and buffers. OraLab shows each part as a sortable table.
   The run ends with a ROLLBACK. A parallel run shows two times apart (1.2.1+): how long it took, and the DB time of the QC and
-  every PX server on every RAC node.
+  every PX server on every RAC node, and the PX efficiency of the run — DB time ÷ (elapsed × PX servers) (1.2.12+).
 - **Bind variables** — declare them in a `<Variables>` block at the top of the tab and the SQL uses them as real binds,
   so bind peeking and cursor sharing behave as in production.
 - **Session commands** — a `<Commands>` block (`ALTER SESSION …`, anonymous PL/SQL blocks) before the SQL runs before the test SQL, one after
@@ -80,8 +80,11 @@ The screenshots show test tables on a local test database.
   and a line at the top shows how long each query took. Next to elapsed, the DB time of the run session and its PX servers (1.2.1+).
 - **Steps as tabs** — every change gets its own tab with a memo and a note; tabs are grouped into tasks. Scripts,
   notes and results are saved automatically.
-- **Compare** — two tabs, or two SQL_IDs from the cursor cache or AWR: metrics per execution, both plans side by side; for two tabs, a Summary of what changed (hints, time, I/O, plan per object alias) as facts only, editable and kept for the next time (1.2.9+)
-  for each table and index (1.2.6+ — or merged line by line) with what went down and up, waits, and statistics. Save the comparison as Excel (with a chart), PDF or HTML.
+- **Compare** — two tabs, or two SQL_IDs from the cursor cache or AWR: metrics per execution, both plans side by side
+  for each table and index (1.2.6+ — or merged line by line) with what went down and up, waits, and statistics. For two tabs,
+  a Summary of what changed (hints, time, I/O, plan per object alias) as facts only, editable and kept for the next time (1.2.9+),
+  and the SQL compared word by word, so lines that differ only in line breaks or spaces are not marked (1.2.12+).
+  Save the comparison as Excel (with a chart), PDF or HTML.
 - **SQLID → Tab** — brings a statement from the cursor cache (or AWR) into a tab together with bind values: those of its
   slowest SQL Monitor run, else the cursor cache capture (another child's when the chosen one has none), else AWR.
   The new tab shows in its Summary, before it is run, what each plan of the SQL_ID did in production — when the QC
