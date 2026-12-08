@@ -68,6 +68,8 @@ The screenshots show test tables on a local test database.
   `DBMS_XPLAN.DISPLAY_CURSOR` with actual row counts, times and buffers. OraLab shows each part as a sortable table.
   The run ends with a ROLLBACK. A parallel run shows two times apart (1.2.1+): how long it took, and the DB time of the QC and
   every PX server on every RAC node, and the PX efficiency of the run — DB time ÷ (elapsed × PX servers) (1.2.12+).
+  Summary sums the run up a line each: time, I/O, rows, waits, the plan line ASH caught most, the PX efficiency with its
+  figures and the operations of the plan (1.2.13+).
 - **Bind variables** — declare them in a `<Variables>` block at the top of the tab and the SQL uses them as real binds,
   so bind peeking and cursor sharing behave as in production.
 - **Session commands** — a `<Commands>` block (`ALTER SESSION …`, anonymous PL/SQL blocks) before the SQL runs before the test SQL, one after

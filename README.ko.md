@@ -1,4 +1,4 @@
-# OraLab — Oracle SQL 튜닝 작업대 (무료)
+# OraLab — Oracle SQL 튜닝 워크벤치 (무료)
 
 ![.NET 11](https://img.shields.io/badge/.NET-11.0-512BD4)
 ![C# 15](https://img.shields.io/badge/C%23-15-239120)
@@ -59,7 +59,7 @@ OraLab은 단일 SQL 튜닝에 집중하기 위해 설계된 경량 데스크톱
 
 ## 하는 일
 
-- **SQL을 끝까지 돌리고, 서버에서 잰다** — SQL을 Trace 스크립트에 끼워 모든 행을 인출(Fetch)하며 실행하고, 세션 통계 델타(V$MYSTAT, PX 슬레이브 포함), 대기 이벤트, V$SQL 수치, 실제 행 수·시간·버퍼가 담긴 `DBMS_XPLAN.DISPLAY_CURSOR`를 수집합니다. 결과는 구간마다 정렬 가능한 테이블로 보이며, 실행은 항상 ROLLBACK으로 끝납니다. 병렬로 실행되면 실제 걸린 시간과 QC · 모든 RAC 노드 PX 서버의 DB time을 나눠 보여 주고, 이번 실행의 PX 효율(DB time ÷ (걸린 시간 × PX 서버 수))도 보여 줍니다(1.2.12+).
+- **SQL을 끝까지 돌리고, 서버에서 잰다** — SQL을 Trace 스크립트에 끼워 모든 행을 인출(Fetch)하며 실행하고, 세션 통계 델타(V$MYSTAT, PX 슬레이브 포함), 대기 이벤트, V$SQL 수치, 실제 행 수·시간·버퍼가 담긴 `DBMS_XPLAN.DISPLAY_CURSOR`를 수집합니다. 결과는 구간마다 정렬 가능한 테이블로 보이며, 실행은 항상 ROLLBACK으로 끝납니다. 병렬로 실행되면 실제 걸린 시간과 QC · 모든 RAC 노드 PX 서버의 DB time을 나눠 보여 주고, 이번 실행의 PX 효율(DB time ÷ (걸린 시간 × PX 서버 수))도 보여 줍니다(1.2.12+). Summary는 시간 · I/O · 행 수 · 대기 · ASH가 가장 많이 잡힌 계획 줄 · PX 효율과 그 공식 · 계획의 연산을 한 줄씩 요약합니다(1.2.13+).
 - **바인드 변수** — 탭 맨 앞의 `<Variables>` 블록에 변수를 선언하면 SQL이 이를 실제 바인드로 사용합니다. 바인드 피킹과 커서 공유가 운영 환경과 동일하게 동작합니다.
 - **세션 명령** — `<Commands>` 블록(`ALTER SESSION …`, 익명 PL/SQL 블록)을 SQL 앞에 두면 테스트 SQL 실행 전에, 뒤에 두면 측정이 끝난 직후에 같은 세션에서 실행되며 결과에도 함께 기록됩니다.
 - **실행하지 않고 계획 보기** (1.2.3+) — Script 서브탭의 Plan 버튼(F5)으로 `EXPLAIN PLAN`의 예상 계획을 읽어(`<Commands>`의 `ALTER SESSION` 반영, 변수는 형을 유지한 바인드) Explain Plan 서브탭에 보여 줍니다. 실행한 뒤의 실제 계획과 나란히 비교할 수 있습니다.
