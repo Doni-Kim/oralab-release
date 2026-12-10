@@ -106,6 +106,10 @@ The screenshots show test tables on a local test database.
 - **Plan Fix** — a ready-to-review script that pins the plan of a tab with a SQL Patch, a SQL Plan Baseline or a SQL Profile
   (the profile also covers statements that differ only in literals).
   OraLab shows it; it never runs it.
+- **Plan Lock** (1.3.0+) — locks the plan of a tuned tab on the original statement the application runs, as a SQL Profile
+  (FORCE_MATCH by default) or a SQL Plan Baseline: checks the tuned tab against the original (and rewrites user query block
+  names to the system ones), loads, purges the original cursors on every node and shows whether the next run uses the tuned
+  plan — then a record of what was applied, as Excel, PDF or HTML. Every change on the server asks for confirmation first.
 - **Tuning Advisor** — runs the SQL Tuning Advisor on the cursor of a tab and keeps its report with the tab (Tuning Pack).
 - **Connection** — switch to another server without restarting; tasks and tabs stay. The dot before the address turns red
   when the server cannot be reached.
@@ -166,6 +170,10 @@ GRANT EXECUTE ANY PROCEDURE TO oralab;                     -- functions
 
 **Note**: `DBMS_XPLAN`, `DBMS_SQLTUNE` and the other packages are executable by PUBLIC; `DBMS_WORKLOAD_REPOSITORY` is not.
 The trace script is a single PL/SQL block: if any view it reads is not granted, the whole block fails to compile and nothing runs.
+
+**Plan Lock** (1.3.0+) changes the server, so for its loads, attribute changes and drops the account also needs
+ADMINISTER SQL MANAGEMENT OBJECT, for purging EXECUTE ON SYS.DBMS_SHARED_POOL, and for purging on other RAC nodes
+CREATE JOB. Its 1 Check step shows which of them the account has.
 
 ## WebView2 runtime requirement
 
