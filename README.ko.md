@@ -7,7 +7,7 @@
 ![Windows x64](https://img.shields.io/badge/Windows-x64-0078D6)
 
 **[최신 릴리스 받기](https://github.com/Doni-Kim/oralab-release/releases/latest)** ·
-[English](README.md) · [사용 설명서 (한국어)](OraLab_manual_kr.html) · [User guide (English)](OraLab_manual_en.html)
+[English](README.md) · [사용 설명서 (한국어)](OraLab_manual_kr.html) · [User guide (English)](OraLab_manual_en.html) · [Plan Lock 따라 하기](OraLab_PlanLock_kr.html)
 
 OraLab은 단일 SQL 튜닝에 집중하기 위해 설계된 경량 데스크톱 워크벤치입니다. SQL을 입력하고 F8 키만 누르면 세션 통계, 대기 이벤트, V$SQL 메트릭, 실제 실행 계획을 한 번에 확보할 수 있습니다. 튜닝한 쿼리를 새 탭에서 실행해 이전 실행 결과와 나란히 비교하며 개선 효과를 즉시 검증하세요. 단일 실행 파일 하나로 동작하며, DB 서버 측 설치나 로컬 Oracle 클라이언트 구성이 전혀 필요하지 않습니다.
 

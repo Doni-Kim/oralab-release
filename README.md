@@ -7,7 +7,7 @@
 ![Windows x64](https://img.shields.io/badge/Windows-x64-0078D6)
 
 **[Download the latest release](https://github.com/Doni-Kim/oralab-release/releases/latest)** ·
-[한국어 설명](README.ko.md) · [User guide (English)](OraLab_manual_en.html) · [사용 설명서 (한국어)](OraLab_manual_kr.html)
+[한국어 설명](README.ko.md) · [User guide (English)](OraLab_manual_en.html) · [사용 설명서 (한국어)](OraLab_manual_kr.html) · [Plan Lock walkthrough](OraLab_PlanLock_en.html)
 
 OraLab is a desktop workbench for tuning one SQL statement at a time. Paste the statement, press F8, and get its session
 statistics, wait events, V$SQL figures and the actual execution plan in one run. Change the SQL, run it again in the next
