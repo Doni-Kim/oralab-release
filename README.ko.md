@@ -72,7 +72,7 @@ OraLab은 단일 SQL 튜닝에 집중하기 위해 설계된 경량 데스크톱
 - **Objects** — 실행된 계획에 등장하는 테이블과 그에 속한 모든 인덱스(계획이 실제 사용한 인덱스 표시), 그리고 조건절 컬럼의 통계(NDV, 히스토그램, Low/High, 압축, In-Memory, 파티션)를 한눈에 보여 줍니다. SQL이 읽은 View는 맨 위에 중첩 관계 · 병합 여부 · 정의와 함께 나옵니다(1.2.10+). Index Cluster · Hash Cluster에 든 테이블은 그 Cluster · Cluster Index와 함께, Attribute Clustering · Zone Map과 SQL이 쓰는 시퀀스(캐시 크기)도 나옵니다(1.2.11+).
 - **Expanded SQL** — SQL이 읽은 View를 `DBMS_UTILITY.EXPAND_SQL_TEXT`로 풀어 View 안에 숨은 조인 · 조건을 SQL 한 장으로 보여 줍니다(1.2.10+).
 - **Plan Fix** — 현재 탭의 실행 계획을 SQL Patch, SQL Plan Baseline, SQL Profile(리터럴만 다른 문장에도 적용 가능)로 고정하는 스크립트를 만들어 줍니다. 안전을 위해 스크립트를 보여 주기만 할 뿐 직접 실행하지는 않습니다.
-- **Plan Lock** (1.3.0+) — 튜닝한 탭의 계획을 애플리케이션이 실행하는 원본 SQL에 SQL Profile(기본 FORCE_MATCH) 또는 SQL Plan Baseline으로 고정합니다. 튜닝한 탭을 원본과 비교해 검사하고(사용자가 붙인 QB_NAME은 시스템 블록 이름으로 바꿉니다), 등록한 뒤 원본 커서를 노드마다 퍼지하고, 다음 실행이 튜닝한 계획을 쓰는지 보여 줍니다. 무엇을 어떻게 적용했는지는 Excel · PDF · HTML 기록으로 저장합니다. 서버를 바꾸는 작업은 모두 확인 창을 거칩니다.
+- **Plan Lock** (1.3.0+) — 튜닝한 탭의 계획을 애플리케이션이 실행하는 원본 SQL에 SQL Profile(기본 FORCE_MATCH) 또는 SQL Plan Baseline으로 고정합니다. 튜닝한 탭을 원본과 비교해 검사하고(사용자가 붙인 QB_NAME은 시스템 블록 이름으로 바꿉니다), 등록한 뒤 원본 커서를 노드마다 퍼지하고, 다음 실행이 튜닝한 계획을 쓰는지 보여 줍니다. 무엇을 어떻게 적용했는지는 Excel · PDF · HTML 기록으로 저장합니다. 서버를 바꾸는 작업은 모두 확인 창을 거칩니다. 작업은 단계마다 OraLab.db에 저장되어(1.3.3+) 창을 다시 열면 이어서 하고, Records에서 Ticket · Task · SQL_ID로 찾아 이름 바꾸기 · 지우기 · 리포트 다시 만들기를 합니다.
 - **Tuning Advisor** — 탭이 실행한 커서를 대상으로 SQL Tuning Advisor를 돌리고 리포트를 탭에 남깁니다(Tuning Pack 라이선스 필요).
 - **Connection** — 프로그램을 재시작하지 않고 다른 DB 서버로 즉시 전환합니다. 기존 Task와 탭은 그대로 유지되며, 서버에 연결할 수 없으면 주소 앞의 상태 표시등이 빨간색으로 바뀝니다.
 - **Exadata 지원** — Exadata 환경에서는 세션 통계에 Smart Scan, Storage Index, HCC, Flash Cache 항목과 함께 짧은 요약 판정이 자동으로 더해집니다.

@@ -110,6 +110,8 @@ The screenshots show test tables on a local test database.
   (FORCE_MATCH by default) or a SQL Plan Baseline: checks the tuned tab against the original (and rewrites user query block
   names to the system ones), loads, purges the original cursors on every node and shows whether the next run uses the tuned
   plan — then a record of what was applied, as Excel, PDF or HTML. Every change on the server asks for confirmation first.
+  The work is saved in OraLab.db as you go (1.3.3+): reopen the window to continue, and find past work by ticket, task or
+  SQL_ID in Records to rename, delete or rebuild its report.
 - **Tuning Advisor** — runs the SQL Tuning Advisor on the cursor of a tab and keeps its report with the tab (Tuning Pack).
 - **Connection** — switch to another server without restarting; tasks and tabs stay. The dot before the address turns red
   when the server cannot be reached.
