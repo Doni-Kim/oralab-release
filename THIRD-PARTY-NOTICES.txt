@@ -26,7 +26,10 @@ ExcelNumberFormat                            MIT            Copyright (c) 2017 a
 RBush (RBush.Signed)                         MIT            Copyright (c) 2017-2024 Turning Code, LLC (and others)
 Hogimn.Sql.Formatter                         MIT            Copyright (c) 2022 Hoki Min
   (C# port of vertical-blank/sql-formatter, itself a port of the MIT-licensed
-  JavaScript sql-formatter)
+  JavaScript sql-formatter. Dialect vocabulary adapted from sql-formatter 15.10.0:
+  Copyright (c) 2016-2020 ZeroTurnaround LLC
+  Copyright (c) 2020-2021 George Leslie-Waksman and other contributors
+  Copyright (c) 2021-Present inferrinizzard and other contributors)
 SQLitePCLRaw (core, provider, bundle,       Apache-2.0     Copyright 2014-2026 SourceGear, LLC
   config.e_sqlite3)
 SixLabors.Fonts 1.0.0                        Apache-2.0     Copyright (c) Six Labors
