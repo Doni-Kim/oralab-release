@@ -119,6 +119,13 @@ GRANT SELECT ANY TABLE TO oralab;                          -- 튜닝 대상 SQL�
 GRANT ADVISOR TO oralab;                                   -- Tuning Advisor 서브탭 (Tuning Pack)
 GRANT EXECUTE ON SYS.DBMS_WORKLOAD_REPOSITORY TO oralab;   -- SQLID History의 AWR Report (Diagnostics Pack)
 
+-- Plan Lock (1.3.0+):
+GRANT ADMINISTER SQL MANAGEMENT OBJECT TO oralab;          -- SQL Profile · baseline 등록 · 속성 변경 · 삭제
+GRANT EXECUTE ON SYS.DBMS_SHARED_POOL TO oralab;           -- 커서 퍼지
+GRANT CREATE JOB TO oralab;                                -- RAC만: 다른 노드 퍼지
+GRANT CREATE TABLE TO oralab;                              -- Profiles & Baselines의 Backup
+ALTER USER oralab QUOTA 100M ON users;                     -- 같은 Backup (oralab의 기본 테이블스페이스)
+
 -- 튜닝 대상 SQL이 타 스키마의 객체를 참조하는 경우에만 선택 부여:
 GRANT SELECT ANY SEQUENCE TO oralab;                       -- 시퀀스 조회
 GRANT EXECUTE ANY PROCEDURE TO oralab;                     -- 함수 실행
@@ -126,11 +133,11 @@ GRANT EXECUTE ANY PROCEDURE TO oralab;                     -- 함수 실행
 
 **참고**: `DBMS_XPLAN`, `DBMS_SQLTUNE` 등 주요 패키지는 기본값으로 PUBLIC에 실행 권한이 부여되어 있으나 `DBMS_WORKLOAD_REPOSITORY`는 제외되어 있습니다. 또한 Trace 스크립트는 단일 PL/SQL 블록으로 실행되므로 참조하는 뷰 중 하나라도 권한이 부족하면 블록 전체가 컴파일 오류로 실패합니다.
 
-**Plan Lock**(1.3.0+)은 서버를 바꾸므로, 등록 · 속성 변경 · 삭제에는 ADMINISTER SQL MANAGEMENT OBJECT, 퍼지에는 EXECUTE ON SYS.DBMS_SHARED_POOL, RAC의 다른 노드 퍼지에는 CREATE JOB 권한이 더 필요합니다. 1 Check 단계에서 이 계정이 가진 권한을 보여 줍니다.
+**Plan Lock**(1.3.0+)은 서버를 바꾸므로, 등록 · 속성 변경 · 삭제에는 ADMINISTER SQL MANAGEMENT OBJECT, 퍼지에는 EXECUTE ON SYS.DBMS_SHARED_POOL, RAC의 다른 노드 퍼지에는 CREATE JOB, Profiles & Baselines의 Backup에는 CREATE TABLE과 기본 테이블스페이스의 quota가 더 필요합니다. 1 Check 단계에서 이 계정이 가진 권한을 보여 주고, 없는 권한은 없는 것만 담은 GRANT 스크립트로 보여 줍니다(1.3.7+).
 
 ## WebView2 런타임 요구 사항
 
-OraLab은 UI 렌더링에 Microsoft Edge WebView2 런타임을 사용하며, 미설치 환경에서는 실행 시 안내 메시지를 표시하고 종료됩니다. Windows 11에는 기본 탑재되어 있고 Windows 10에도 대부분 설치되어 있으나, Windows Server 환경에서는 수동 설치가 필요한 경우가 많습니다.
+OraLab은 UI 렌더링에 Microsoft Edge WebView2 런타임(111 이상)을 사용하며, 미설치 환경에서는 실행 시 안내 메시지를 표시하고 종료됩니다. 111보다 낮으면 최신판 설치 안내를 띄운 뒤 그대로 시작합니다(1.3.7+ — 화면 일부가 어긋나 보일 수 있습니다). Windows 11에는 기본 탑재되어 있고 Windows 10에도 대부분 설치되어 있으나, Windows Server 환경에서는 수동 설치가 필요한 경우가 많습니다.
 
 [Microsoft Edge WebView2 공식 다운로드 페이지](https://developer.microsoft.com/microsoft-edge/webview2/)에서 Evergreen Standalone Installer(`MicrosoftEdgeWebView2RuntimeInstallerX64.exe`)를 내려받아 설치해 주십시오.
 

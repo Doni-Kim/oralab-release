@@ -165,6 +165,13 @@ GRANT SELECT ANY TABLE TO oralab;                          -- tables and views r
 GRANT ADVISOR TO oralab;                                   -- Tuning Advisor sub-tab (Tuning Pack)
 GRANT EXECUTE ON SYS.DBMS_WORKLOAD_REPOSITORY TO oralab;   -- AWR Report in SQLID History (Diagnostics Pack)
 
+-- Plan Lock (1.3.0+):
+GRANT ADMINISTER SQL MANAGEMENT OBJECT TO oralab;          -- load, change and drop SQL profiles and baselines
+GRANT EXECUTE ON SYS.DBMS_SHARED_POOL TO oralab;           -- purge the cursor
+GRANT CREATE JOB TO oralab;                                -- RAC only: purge on the other nodes
+GRANT CREATE TABLE TO oralab;                              -- Backup in Profiles & Baselines
+ALTER USER oralab QUOTA 100M ON users;                     -- the same Backup (default tablespace of oralab)
+
 -- only if the SQL you tune uses objects of other schemas:
 GRANT SELECT ANY SEQUENCE TO oralab;                       -- sequences
 GRANT EXECUTE ANY PROCEDURE TO oralab;                     -- functions
@@ -175,11 +182,11 @@ The trace script is a single PL/SQL block: if any view it reads is not granted, 
 
 **Plan Lock** (1.3.0+) changes the server, so for its loads, attribute changes and drops the account also needs
 ADMINISTER SQL MANAGEMENT OBJECT, for purging EXECUTE ON SYS.DBMS_SHARED_POOL, and for purging on other RAC nodes
-CREATE JOB. Its 1 Check step shows which of them the account has.
+CREATE JOB; Backup in Profiles & Baselines needs CREATE TABLE and a quota on the default tablespace. Its 1 Check step shows which of them the account has, and a grant script with only the missing ones (1.3.7+).
 
 ## WebView2 runtime requirement
 
-OraLab draws its window with the Microsoft Edge WebView2 Runtime. When the runtime is missing, OraLab says so at startup and exits.
+OraLab draws its window with the Microsoft Edge WebView2 Runtime (111 or later). When the runtime is missing, OraLab says so at startup and exits. When it is older than 111, OraLab asks you to install the latest one and then starts anyway (1.3.7+ — parts of the window may look off).
 It is built into Windows 11 and shipped to most Windows 10 machines; Windows Server often needs it installed separately.
 
 Use Microsoft's "Evergreen Standalone Installer" (`MicrosoftEdgeWebView2RuntimeInstallerX64.exe`) from the
