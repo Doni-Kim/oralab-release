@@ -80,6 +80,7 @@ The screenshots show test tables on a local test database.
   its PX servers (also on other RAC instances), read statistics as total, change and per second, the progress of long operations and,
   with Diagnostics Pack, the plan line each session is on and the time spent so far on every line of the plan (1.2.3+: the whole plan, in plan order). Sessions are grouped per instance,
   and a line at the top shows how long each query took. Next to elapsed, the DB time of the run session and its PX servers (1.2.1+).
+  When the plan has `JOIN FILTER CREATE`, the parallel bloom filters (`GV$SQL_JOIN_FILTER`) too — node, filter id, probed, filtered (1.3.8+).
 - **Steps as tabs** — every change gets its own tab with a memo and a note; tabs are grouped into tasks. Scripts,
   notes and results are saved automatically.
 - **Compare** — two tabs, or two SQL_IDs from the cursor cache or AWR: metrics per execution, both plans side by side
