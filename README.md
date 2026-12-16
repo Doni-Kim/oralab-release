@@ -32,9 +32,9 @@ on your PC.
 |---|---|
 | ![Bind Variables](screenshots/bind-variables.png) | ![SQL Monitor](screenshots/sql-monitor.png) |
 
-| Objects — views, tables, clusters, attribute clustering, zone maps, indexes, predicate columns, sequences | Plan Fix — SQL Patch, baseline and SQL Profile script |
+| Objects — views, tables, clusters, attribute clustering, zone maps, indexes, predicate columns, sequences | Plan Controls — SQL profiles, baselines and patches of the SQL_ID, and their hints |
 |---|---|
-| ![Objects](screenshots/objects.png) | ![Plan Fix](screenshots/plan-fix.png) |
+| ![Objects](screenshots/objects.png) | ![Plan Controls](screenshots/plan-controls.png) |
 
 | Tuning Advisor — editable script and report | Compare — metrics per execution |
 |---|---|
@@ -104,9 +104,8 @@ The screenshots show test tables on a local test database.
   cluster come with their cluster and cluster index, attribute clustering and zone maps are shown, and the sequences the SQL
   uses with their cache size (1.2.11+).
 - **Expanded SQL** — the SQL with its views expanded by `DBMS_UTILITY.EXPAND_SQL_TEXT`: the joins and filters hidden in views on one page (1.2.10+).
-- **Plan Fix** — a ready-to-review script that pins the plan of a tab with a SQL Patch, a SQL Plan Baseline or a SQL Profile
-  (the profile also covers statements that differ only in literals).
-  OraLab shows it; it never runs it.
+- **Plan Controls** (1.3.9+) — the SQL profiles, SQL plan baselines and SQL patches on the SQL_ID of a tab, and what each
+  cursor used, with the hints of each under its table.
 - **Plan Lock** (1.3.0+) — locks the plan of a tuned tab on the original statement the application runs, as a SQL Profile
   (FORCE_MATCH by default) or a SQL Plan Baseline: checks the tuned tab against the original (and rewrites user query block
   names to the system ones), loads, purges the original cursors on every node and shows whether the next run uses the tuned
@@ -138,7 +137,6 @@ pack that is not ticked — querying those views alone leaves a trace in `DBA_FE
 - **Tuning Pack licensed**
   - Tab run: the SQL Monitor report
   - SQLID → Tab: SQL Monitor bind values
-  - Plan Fix: the SQL Profile section
   - Tuning Advisor: the sub-tab
   - SQLID History: the SQL Monitor tab
 
