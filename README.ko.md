@@ -29,7 +29,7 @@ OraLab은 단일 SQL 튜닝에 집중하기 위해 설계된 경량 데스크톱
 |---|---|
 | ![Bind Variables](screenshots/bind-variables.png) | ![SQL Monitor](screenshots/sql-monitor.png) |
 
-| Objects — View · 테이블 · Cluster · Attribute Clustering · Zone Map · 인덱스 · 조건 컬럼 · 시퀀스 | Plan Controls — SQL_ID에 걸린 SQL Profile · Baseline · Patch와 그 힌트 |
+| Objects — View · 테이블 · Cluster · Attribute Clustering · Zone Map · 인덱스 · 조건 컬럼 · 시퀀스 | Plan Controls — SQL_ID에 걸린 SQL Profile · Baseline · Patch, 행을 눌러 펼친 SQL과 계획 |
 |---|---|
 | ![Objects](screenshots/objects.png) | ![Plan Controls](screenshots/plan-controls.png) |
 
@@ -71,7 +71,7 @@ OraLab은 단일 SQL 튜닝에 집중하기 위해 설계된 경량 데스크톱
 - **SQLID History** — SQL_ID 하나가 AWR에 남긴 전체 이력을 별도 창에서 추적합니다. 실행 계획별 1회당 성적(최고·최저 성능 표시), 스냅샷별 바인드 값, 계획이 바뀐 지점이 드러나는 추이 차트, ASH, 과거 SQL Monitor 리포트, 옵티마이저 환경, AWR SQL 리포트를 한곳에서 보며 전체를 Excel·PDF·HTML로 내보낼 수 있습니다. Plan Fix 기능은 AWR의 특정 계획을 Baseline으로 적재하는 스크립트를 생성해 줍니다.
 - **Objects** — 실행된 계획에 등장하는 테이블과 그에 속한 모든 인덱스(계획이 실제 사용한 인덱스 표시), 그리고 조건절 컬럼의 통계(NDV, 히스토그램, Low/High, 압축, In-Memory, 파티션)를 한눈에 보여 줍니다. SQL이 읽은 View는 맨 위에 중첩 관계 · 병합 여부 · 정의와 함께 나옵니다(1.2.10+). Index Cluster · Hash Cluster에 든 테이블은 그 Cluster · Cluster Index와 함께, Attribute Clustering · Zone Map과 SQL이 쓰는 시퀀스(캐시 크기)도 나옵니다(1.2.11+).
 - **Expanded SQL** — SQL이 읽은 View를 `DBMS_UTILITY.EXPAND_SQL_TEXT`로 풀어 View 안에 숨은 조인 · 조건을 SQL 한 장으로 보여 줍니다(1.2.10+).
-- **Plan Controls** (1.3.9+) — 현재 탭의 SQL_ID에 걸린 SQL Profile · SQL Plan Baseline · SQL Patch와 커서마다 실제로 쓴 것을 보여 줍니다. 표마다 그 아래에 힌트를 보여 줍니다.
+- **Plan Controls** (1.3.9+) — 현재 탭의 SQL_ID에 걸린 SQL Profile · SQL Plan Baseline · SQL Patch와 커서마다 실제로 쓴 것을 보여 줍니다. 표마다 그 아래에 힌트를 보여 줍니다. 행을 누르면 그 아래에 SQL과 계획을 보여 주고, SQL_ID 칸에 다른 SQL_ID를 입력해 읽을 수도 있습니다(1.3.10+).
 - **Plan Lock** (1.3.0+) — 튜닝한 탭의 계획을 애플리케이션이 실행하는 원본 SQL에 SQL Profile(기본 FORCE_MATCH) 또는 SQL Plan Baseline으로 고정합니다. 튜닝한 탭을 원본과 비교해 검사하고(사용자가 붙인 QB_NAME은 시스템 블록 이름으로 바꿉니다), 등록한 뒤 원본 커서를 노드마다 퍼지하고, 다음 실행이 튜닝한 계획을 쓰는지 보여 줍니다. 무엇을 어떻게 적용했는지는 Excel · PDF · HTML 기록으로 저장합니다. 서버를 바꾸는 작업은 모두 확인 창을 거칩니다. 작업은 단계마다 OraLab.db에 저장되어(1.3.3+) 창을 다시 열면 이어서 하고, Ticket list에서 Ticket · Task · SQL_ID로 찾아 이름 바꾸기 · 지우기 · 리포트 다시 만들기를 합니다.
 - **Tuning Advisor** — 탭이 실행한 커서를 대상으로 SQL Tuning Advisor를 돌리고 리포트를 탭에 남깁니다(Tuning Pack 라이선스 필요).
 - **Connection** — 프로그램을 재시작하지 않고 다른 DB 서버로 즉시 전환합니다. 기존 Task와 탭은 그대로 유지되며, 서버에 연결할 수 없으면 주소 앞의 상태 표시등이 빨간색으로 바뀝니다.
