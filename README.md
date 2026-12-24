@@ -7,7 +7,7 @@
 ![Windows x64](https://img.shields.io/badge/Windows-x64-0078D6)
 
 **[Download the latest release](https://github.com/Doni-Kim/oralab-release/releases/latest)** ·
-[한국어 설명](README.ko.md) · [User guide (English)](OraLab_manual_en.html) · [사용 설명서 (한국어)](OraLab_manual_kr.html) · [Plan Lock walkthrough](OraLab_PlanLock_en.html)
+[한국어 설명](README.ko.md) · [User guide (English)](OraLab_manual_en.html) · [사용 설명서 (한국어)](OraLab_manual_kr.html) · [Plan Lock walkthrough](OraLab_PlanLock_en.html) · [AWR Summary guide](OraLab_AwrSummary_en.html)
 
 OraLab is a desktop workbench for tuning one SQL statement at a time. Paste the statement, press F8, and get its session
 statistics, wait events, V$SQL figures and the actual execution plan in one run. Change the SQL, run it again in the next
@@ -52,6 +52,10 @@ on your PC.
 |---|---|
 | ![SQLID History](screenshots/sqlid-history.png) | ![SQLID History trend](screenshots/sqlid-history-trend.png) |
 
+| AWR Summary — the whole instance over one AWR range |
+|---|
+| ![AWR Summary](screenshots/awr-summary.png) |
+
 The screenshots show test tables on a local test database.
 
 ## Install
@@ -76,6 +80,7 @@ The screenshots show test tables on a local test database.
   the SQL runs after the measuring — in the same session, and they stay with the result.
 - **Plan without running** (1.2.3+) — Plan (F5) in the Script sub-tab reads the estimated plan with `EXPLAIN PLAN` (`ALTER SESSION` of
   `<Commands>` applied, variables as typed binds) and shows it in the Explain Plan sub-tab, next to the plan that ran.
+  It also reads the plan of an INSERT, UPDATE, DELETE or MERGE (1.4.0+).
 - **Live Stats** (1.1.0+) — while a SQL of tens of seconds or minutes runs, each Refresh (Ctrl+R) shows the state of the run session and
   its PX servers (also on other RAC instances), read statistics as total, change and per second, the progress of long operations and,
   with Diagnostics Pack, the plan line each session is on and the time spent so far on every line of the plan (1.2.3+: the whole plan, in plan order). Sessions are grouped per instance,
@@ -98,6 +103,10 @@ The screenshots show test tables on a local test database.
 - **SQLID History** — what AWR kept about one SQL_ID, in a separate window: its plans with per-execution figures (best and
   worst marked), bind values per snapshot, the trend with plan changes, ASH, past SQL Monitor reports, the optimizer
   environment and an AWR SQL report — and Excel, PDF or HTML of it all. Plan Fix loads a plan from AWR as a baseline (text only).
+- **AWR Summary** (1.4.0+) — the whole instance over one AWR range: five cards judge CPU, memory, waits, parallel execution
+  and key ratios (OK, Warning, Critical), with charts and Top SQL. Click a SQL_ID in Top SQL to open it in a new tab of the
+  main window and tune it, or save the whole screen as one HTML file with live charts. The formula and thresholds of every
+  figure are in the [AWR Summary guide](OraLab_AwrSummary_en.html).
 - **Objects** — the tables of the executed plan, all their indexes (the ones the plan used are marked) and the statistics
   of the predicate columns: NDV, histogram, low and high values, compression, In-Memory, partitions. Views the SQL read
   come first — nested ones indented, whether each was merged, and their definitions (1.2.10+). Tables in an index or hash
@@ -135,6 +144,7 @@ pack that is not ticked — querying those views alone leaves a trace in `DBA_FE
   - SQLID → Tab: AWR bind values
   - Live Stats: the plan line of each session and the time per plan line
   - SQLID History
+  - AWR Summary
 - **Tuning Pack licensed**
   - Tab run: the SQL Monitor report
   - SQLID → Tab: SQL Monitor bind values
@@ -149,7 +159,7 @@ the script there (user guide, chapter 13).
 
 - **OS**: Windows only (x64). The UI is web-based (Blazor Hybrid), so it does not run on Linux or macOS.
 - **Database**: Oracle 12.2 or later. Checked on 12.2, 19c and 26ai.
-- **One SELECT SQL per tab**: a tab holds the one SELECT SQL you tune. More than one SELECT SQL, DML, DDL, PL/SQL and SQL*Plus commands are not run.
+- **One SELECT SQL per tab**: a tab holds the one SELECT SQL you tune. More than one SELECT SQL, DML, DDL, PL/SQL and SQL*Plus commands are not run (for DML, Plan reads the estimated plan only).
 
 ## Required database privileges
 
