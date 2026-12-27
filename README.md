@@ -114,7 +114,7 @@ The screenshots show test tables on a local test database.
   uses with their cache size (1.2.11+).
 - **Expanded SQL** — the SQL with its views expanded by `DBMS_UTILITY.EXPAND_SQL_TEXT`: the joins and filters hidden in views on one page (1.2.10+).
 - **Plan Controls** (1.3.9+) — the SQL profiles, SQL plan baselines and SQL patches on the SQL_ID of a tab, and what each
-  cursor used, with the hints of each under its table. Click a row to see its SQL and plan below it; type another SQL_ID
+  cursor used and why the cursors were not shared (1.4.1+), with the hints of each under its table. Click a row to see its SQL and plan below it; type another SQL_ID
   in the SQL_ID box to read that one (1.3.10+).
 - **Plan Lock** (1.3.0+) — locks the plan of a tuned tab on the original statement the application runs, as a SQL Profile
   (FORCE_MATCH by default) or a SQL Plan Baseline: checks the tuned tab against the original (and rewrites user query block
