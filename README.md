@@ -97,7 +97,8 @@ The screenshots show test tables on a local test database.
   slowest SQL Monitor run, else the cursor cache capture (another child's when the chosen one has none), else AWR.
   The new tab shows in its Summary, before it is run, what each plan of the SQL_ID did in production — when the QC
   finished, the DB time of the QC and every PX server, and the resources summed over all nodes (1.2.4+), with every run listed
-  and, for a statement no longer in the cursor cache, the same figures from AWR (1.2.5+).
+  and, for a statement no longer in the cursor cache, the same figures from AWR (1.2.5+). Optimizer Env shows the non-default
+  optimizer environment of the original cursor (1.4.2+).
 - **Bind Variables** — every set of bind values of a SQL_ID (SQL Monitor runs, cursor cache, AWR) in a list; open it in a new tab as
   declared variables or as literals.
 - **SQLID History** — what AWR kept about one SQL_ID, in a separate window: its plans with per-execution figures (best and
