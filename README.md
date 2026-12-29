@@ -44,7 +44,7 @@ on your PC.
 |---|---|
 | ![Compare plan](screenshots/compare-plan.png) | ![SQLID Compare](screenshots/sqlid-compare.png) |
 
-| SQLID → Tab, with the captured binds | Tasks |
+| SQLID → Tab, with the captured binds | Tasks — finding SQL in every tab |
 |---|---|
 | ![SQL_ID to tab](screenshots/sqlid-tab.png) | ![Tasks](screenshots/tasks.png) |
 
@@ -87,7 +87,9 @@ The screenshots show test tables on a local test database.
   and a line at the top shows how long each query took. Next to elapsed, the DB time of the run session and its PX servers (1.2.1+).
   When the plan has `JOIN FILTER CREATE`, the parallel bloom filters (`GV$SQL_JOIN_FILTER`) too — node, filter id, probed, filtered (1.3.8+).
 - **Steps as tabs** — every change gets its own tab with a memo and a note; tabs are grouped into tasks. Scripts,
-  notes and results are saved automatically.
+  notes and results are saved automatically. The Tasks window searches every tab by name, memo, SQL_ID or SQL text, so you can
+  tell whether you have seen a statement before; paste a whole statement and it is found even when spaces, hints or constants
+  differ (1.4.3+).
 - **Compare** — two tabs, or two SQL_IDs from the cursor cache or AWR: metrics per execution, both plans side by side
   for each table and index (1.2.6+ — or merged line by line) with what went down and up, waits, and statistics. For two tabs,
   a Summary of what changed (hints, time, I/O, plan per object alias) as facts only, editable and kept for the next time (1.2.9+),
@@ -106,7 +108,7 @@ The screenshots show test tables on a local test database.
   environment and an AWR SQL report — and Excel, PDF or HTML of it all. Plan Fix loads a plan from AWR as a baseline (text only).
 - **AWR Summary** (1.4.0+) — the whole instance over one AWR range: five cards judge CPU, memory, waits, parallel execution
   and key ratios (OK, Warning, Critical), with charts and Top SQL. Click a SQL_ID in Top SQL to open it in a new tab of the
-  main window and tune it, or save the whole screen as one HTML file with live charts. The formula and thresholds of every
+  main window and tune it (one that is already in a tab is marked with ✓, 1.4.3+), or save the whole screen as one HTML file with live charts. The formula and thresholds of every
   figure are in the [AWR Summary guide](OraLab_AwrSummary_en.html).
 - **Objects** — the tables of the executed plan, all their indexes (the ones the plan used are marked) and the statistics
   of the predicate columns: NDV, histogram, low and high values, compression, In-Memory, partitions. Views the SQL read

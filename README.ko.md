@@ -41,7 +41,7 @@ OraLab은 단일 SQL 튜닝에 집중하기 위해 설계된 경량 데스크톱
 |---|---|
 | ![비교 Plan](screenshots/compare-plan.png) | ![SQLID Compare](screenshots/sqlid-compare.png) |
 
-| SQLID → Tab, 캡처된 바인드 값과 함께 | Task 목록 |
+| SQLID → Tab, 캡처된 바인드 값과 함께 | Tasks — 모든 탭에서 SQL 찾기 |
 |---|---|
 | ![SQLID → Tab](screenshots/sqlid-tab.png) | ![Tasks](screenshots/tasks.png) |
 
@@ -68,12 +68,12 @@ OraLab은 단일 SQL 튜닝에 집중하기 위해 설계된 경량 데스크톱
 - **세션 명령** — `<Commands>` 블록(`ALTER SESSION …`, 익명 PL/SQL 블록)을 SQL 앞에 두면 테스트 SQL 실행 전에, 뒤에 두면 측정이 끝난 직후에 같은 세션에서 실행되며 결과에도 함께 기록됩니다.
 - **실행하지 않고 계획 보기** (1.2.3+) — Script 서브탭의 Plan 버튼(F5)으로 `EXPLAIN PLAN`의 예상 계획을 읽어(`<Commands>`의 `ALTER SESSION` 반영, 변수는 형을 유지한 바인드) Explain Plan 서브탭에 보여 줍니다. INSERT · UPDATE · DELETE · MERGE의 계획도 읽습니다(1.4.0+). 실행한 뒤의 실제 계획과 나란히 비교할 수 있습니다.
 - **Live Stats** (1.1.0+) — 수십 초에서 수 분 걸리는 SQL이 도는 동안 Refresh(Ctrl+R)를 누를 때마다 실행 세션과 PX 서버(RAC의 다른 인스턴스 포함)의 상태, 읽기 통계의 누적 · 증분 · 초당 값, 긴 연산의 진행률을 보여 주고, Diagnostics Pack이면 세션마다 지금 있는 계획 줄과 계획의 모든 줄에서 쓴 시간도 보여 줍니다(1.2.3+: 계획 전체를 계획 순서로). 세션은 인스턴스마다 묶어 보여 주고, 맨 위에 조회마다 걸린 시간을 표시합니다. 경과 시간 옆에 실행 세션과 PX 서버들의 DB time도 보여 줍니다(1.2.1+). 계획에 `JOIN FILTER CREATE`가 있으면 병렬 bloom filter(`GV$SQL_JOIN_FILTER`)의 노드 · Filter id · Probed · Filtered도 보여 줍니다(1.3.8+).
-- **단계를 탭으로** — SQL을 고칠 때마다 탭을 하나씩 늘려가고, 탭마다 메모와 노트를 남깁니다. 연관된 탭들은 하나의 Task로 묶이며, 스크립트·노트·실행 결과는 모두 자동 저장됩니다.
+- **단계를 탭으로** — SQL을 고칠 때마다 탭을 하나씩 늘려가고, 탭마다 메모와 노트를 남깁니다. 연관된 탭들은 하나의 Task로 묶이며, 스크립트·노트·실행 결과는 모두 자동 저장됩니다. Tasks 창에서는 모든 탭을 이름 · 메모 · SQL_ID · SQL 본문으로 찾아, 전에 본 SQL인지 바로 확인합니다. SQL을 통째로 붙여 넣으면 공백 · 힌트 · 상수가 달라도 찾습니다(1.4.3+).
 - **비교** — 두 개의 탭, 또는 커서 캐시·AWR에 있는 두 SQL_ID를 맞대어 비교합니다. 실행 1회당 수치를 나란히 놓고, 두 실행 계획을 테이블 · 인덱스마다 나란히 놓아(1.2.6+, 줄 단위로 합친 보기도 있습니다) 늘어나고 줄어든 부분, 대기 이벤트, 통계를 한눈에 표시합니다. 두 탭 비교에는 바뀐 것(힌트 · 시간 · I/O · Object Alias별 계획)을 사실만 적은 Summary가 먼저 나오고, 직접 고친 글은 다음에도 그대로 남습니다(1.2.9+). SQL은 단어 단위로 비교해 줄바꿈 · 빈칸만 바꾼 줄은 바뀐 줄로 표시하지 않습니다(1.2.12+). 결과는 Excel(차트 포함)·PDF·HTML로 저장할 수 있습니다.
 - **SQLID → Tab** — 커서 캐시나 AWR의 SQL을 바인드 값과 함께 탭으로 즉시 가져옵니다. 바인드 값은 가장 오래 걸린 SQL Monitor 실행 → 커서 캐시 캡처(고른 child의 값이 비면 값이 있는 다른 child) → AWR 순으로 자동 탐색합니다. 가져온 탭은 실행하기 전에도 Summary에 그 SQL_ID의 계획마다 운영에서 실행된 숫자(QC가 끝난 시간 · QC와 모든 PX 서버의 DB time · 모든 노드 합의 자원량)를 보여 줍니다(1.2.4+). 실행마다 목록과, 커서 캐시에 없는 SQL은 AWR에서 읽은 같은 숫자도 보여 줍니다(1.2.5+). 원래 커서의 옵티마이저 환경(기본값이 아닌 것)은 Optimizer Env에 나옵니다(1.4.2+).
 - **Bind Variables** — 특정 SQL_ID에 기록된 바인드 값 묶음(SQL Monitor 실행·커서 캐시·AWR)을 콤보 박스로 골라 확인하고, 변수 선언 형태나 리터럴 치환 형태로 새 탭에 엽니다.
 - **SQLID History** — SQL_ID 하나가 AWR에 남긴 전체 이력을 별도 창에서 추적합니다. 실행 계획별 1회당 성적(최고·최저 성능 표시), 스냅샷별 바인드 값, 계획이 바뀐 지점이 드러나는 추이 차트, ASH, 과거 SQL Monitor 리포트, 옵티마이저 환경, AWR SQL 리포트를 한곳에서 보며 전체를 Excel·PDF·HTML로 내보낼 수 있습니다. Plan Fix 기능은 AWR의 특정 계획을 Baseline으로 적재하는 스크립트를 생성해 줍니다.
-- **AWR Summary** (1.4.0+) — AWR 구간 하나로 인스턴스 전체의 상태를 봅니다. CPU · 메모리 · 대기 · 병렬 실행 · 핵심 비율을 카드 5개로 판정(OK · Warning · Critical)하고 차트와 Top SQL을 함께 보여 줍니다. Top SQL의 SQL_ID를 누르면 메인 창의 새 탭으로 열려 바로 튜닝을 이어 갈 수 있고, 화면 전체를 차트가 살아 있는 HTML 파일 하나로 저장합니다. 지표마다의 계산식과 판정 기준은 [AWR Summary 설명서](OraLab_AwrSummary_kr.html)에 있습니다.
+- **AWR Summary** (1.4.0+) — AWR 구간 하나로 인스턴스 전체의 상태를 봅니다. CPU · 메모리 · 대기 · 병렬 실행 · 핵심 비율을 카드 5개로 판정(OK · Warning · Critical)하고 차트와 Top SQL을 함께 보여 줍니다. Top SQL의 SQL_ID를 누르면 메인 창의 새 탭으로 열려 바로 튜닝을 이어 갈 수 있고(이미 탭에 있는 SQL에는 ✓ 표시, 1.4.3+), 화면 전체를 차트가 살아 있는 HTML 파일 하나로 저장합니다. 지표마다의 계산식과 판정 기준은 [AWR Summary 설명서](OraLab_AwrSummary_kr.html)에 있습니다.
 - **Objects** — 실행된 계획에 등장하는 테이블과 그에 속한 모든 인덱스(계획이 실제 사용한 인덱스 표시), 그리고 조건절 컬럼의 통계(NDV, 히스토그램, Low/High, 압축, In-Memory, 파티션)를 한눈에 보여 줍니다. SQL이 읽은 View는 맨 위에 중첩 관계 · 병합 여부 · 정의와 함께 나옵니다(1.2.10+). Index Cluster · Hash Cluster에 든 테이블은 그 Cluster · Cluster Index와 함께, Attribute Clustering · Zone Map과 SQL이 쓰는 시퀀스(캐시 크기)도 나옵니다(1.2.11+).
 - **Expanded SQL** — SQL이 읽은 View를 `DBMS_UTILITY.EXPAND_SQL_TEXT`로 풀어 View 안에 숨은 조인 · 조건을 SQL 한 장으로 보여 줍니다(1.2.10+).
 - **Plan Controls** (1.3.9+) — 현재 탭의 SQL_ID에 걸린 SQL Profile · SQL Plan Baseline · SQL Patch와 커서마다 실제로 쓴 것, 커서가 나뉜 이유(1.4.1+)를 보여 줍니다. 표마다 그 아래에 힌트를 보여 줍니다. 행을 누르면 그 아래에 SQL과 계획을 보여 주고, SQL_ID 칸에 다른 SQL_ID를 입력해 읽을 수도 있습니다(1.3.10+).
