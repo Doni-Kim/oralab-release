@@ -108,13 +108,14 @@ The screenshots show test tables on a local test database.
   environment and an AWR SQL report — and Excel, PDF or HTML of it all. Plan Fix loads a plan from AWR as a baseline (text only).
 - **AWR Summary** (1.4.0+) — the whole instance over one AWR range: five cards judge CPU, memory, waits, parallel execution
   and key ratios (OK, Warning, Critical), with charts and Top SQL. Click a SQL_ID in Top SQL to open it in a new tab of the
-  main window and tune it (one that is already in a tab is marked with ✓, 1.4.3+), or save the whole screen as one HTML file with live charts. The formula and thresholds of every
+  main window and tune it (one you have opened in a tab before is marked with ✓, 1.4.3+), or save the whole screen as one HTML file with live charts.
+  Drag across the DB Time chart to see the Top SQL of that range only (1.4.4+). The formula and thresholds of every
   figure are in the [AWR Summary guide](OraLab_AwrSummary_en.html).
 - **Objects** — the tables of the executed plan, all their indexes (the ones the plan used are marked) and the statistics
   of the predicate columns: NDV, histogram, low and high values, compression, In-Memory, partitions. Views the SQL read
   come first — nested ones indented, whether each was merged, and their definitions (1.2.10+). Tables in an index or hash
   cluster come with their cluster and cluster index, attribute clustering and zone maps are shown, and the sequences the SQL
-  uses with their cache size (1.2.11+).
+  uses with their cache size (1.2.11+). For a statement that has not been run, they come from the estimated plan of `EXPLAIN PLAN` (1.4.4+).
 - **Expanded SQL** — the SQL with its views expanded by `DBMS_UTILITY.EXPAND_SQL_TEXT`: the joins and filters hidden in views on one page (1.2.10+).
 - **Plan Controls** (1.3.9+) — the SQL profiles, SQL plan baselines and SQL patches on the SQL_ID of a tab, and what each
   cursor used and why the cursors were not shared (1.4.1+), with the hints of each under its table. Click a row to see its SQL and plan below it; type another SQL_ID
