@@ -70,7 +70,7 @@ The screenshots show test tables on a local test database.
 - **Runs the SQL to the end, and measures it on the server** — your statement is wrapped in a trace script that fetches
   every row and prints the session statistic deltas (V$MYSTAT, PX slaves included), the wait events, the V$SQL figures and
   `DBMS_XPLAN.DISPLAY_CURSOR` with actual row counts, times and buffers. OraLab shows each part as a sortable table.
-  The run ends with a ROLLBACK. A parallel run shows two times apart (1.2.1+): how long it took, and the DB time of the QC and
+  The run ends with a ROLLBACK, and a sound can tell you when it is done (1.4.5+). A parallel run shows two times apart (1.2.1+): how long it took, and the DB time of the QC and
   every PX server on every RAC node, and the PX efficiency of the run — DB time ÷ (elapsed × PX servers) (1.2.12+).
   Summary sums the run up a line each: time, I/O, rows, waits, the plan line ASH caught most, the PX efficiency with its
   figures and the operations of the plan (1.2.13+).
@@ -109,7 +109,7 @@ The screenshots show test tables on a local test database.
 - **AWR Summary** (1.4.0+) — the whole instance over one AWR range: five cards judge CPU, memory, waits, parallel execution
   and key ratios (OK, Warning, Critical), with charts and Top SQL. Click a SQL_ID in Top SQL to open it in a new tab of the
   main window and tune it (one you have opened in a tab before is marked with ✓, 1.4.3+), or save the whole screen as one HTML file with live charts.
-  Drag across the DB Time chart to see the Top SQL of that range only (1.4.4+). The formula and thresholds of every
+  Drag across the DB Time chart (1.4.4+) or any other time chart (1.4.5+) to see the Top SQL of that range only. The formula and thresholds of every
   figure are in the [AWR Summary guide](OraLab_AwrSummary_en.html).
 - **Objects** — the tables of the executed plan, all their indexes (the ones the plan used are marked) and the statistics
   of the predicate columns: NDV, histogram, low and high values, compression, In-Memory, partitions. Views the SQL read
