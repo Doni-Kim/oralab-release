@@ -104,7 +104,7 @@ The screenshots show test tables on a local test database.
 - **Bind Variables** — every set of bind values of a SQL_ID (SQL Monitor runs, cursor cache, AWR) in a list; open it in a new tab as
   declared variables or as literals.
 - **SQLID History** — what AWR kept about one SQL_ID, in a separate window: its plans with per-execution figures (best and
-  worst marked), bind values per snapshot, the trend with plan changes, ASH, past SQL Monitor reports, the optimizer
+  worst marked) and CPU and buffers per row (1.4.7+), bind values per snapshot, the trend with plan changes, ASH, past SQL Monitor reports, the optimizer
   environment and an AWR SQL report — and Excel, PDF or HTML of it all. Plan Fix loads a plan from AWR as a baseline (text only).
 - **AWR Summary** (1.4.0+) — the whole instance over one AWR range: five cards judge CPU, memory, waits, parallel execution
   and key ratios (OK, Warning, Critical), with charts and Top SQL. Click a SQL_ID in Top SQL to open it in a new tab of the
@@ -131,6 +131,7 @@ The screenshots show test tables on a local test database.
 - **Connection** — switch to another server without restarting; tasks and tabs stay. The dot before the address turns red
   when the server cannot be reached.
 - **Exadata** — on Exadata the statistics add Smart Scan, Storage Index, HCC and Flash Cache items with a short assessment of each.
+  When a run read HCC tables, Summary shows what the compression saved and what the decompression cost (1.4.7+).
 - **Sequence cache refills** (1.0.8+) — line 34 of the statistics shows the time the statement spent refilling sequence
   caches. It appears only when it adds up to 1 ms or more — a sign of a small cache or `NOCACHE`.
 - **Also** — ASH by plan line (with the wait events of each line), SQL Monitor report, Query Block Registry, optimizer environment, plan line colours,
