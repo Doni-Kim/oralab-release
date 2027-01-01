@@ -109,7 +109,8 @@ The screenshots show test tables on a local test database.
 - **AWR Summary** (1.4.0+) — the whole instance over one AWR range: five cards judge CPU, memory, waits, parallel execution
   and key ratios (OK, Warning, Critical), with charts and Top SQL. Click a SQL_ID in Top SQL to open it in a new tab of the
   main window and tune it (one you have opened in a tab before is marked with ✓, 1.4.3+), or save the whole screen as one HTML file with live charts.
-  Drag across the DB Time chart (1.4.4+) or any other time chart (1.4.5+) to see the Top SQL of that range only. The formula and thresholds of every
+  Drag across the DB Time chart (1.4.4+) or any other time chart (1.4.5+) to see the Top SQL of that range only. Times and amounts read in Top SQL
+  come with their share of the whole range (1.4.6+). The formula and thresholds of every
   figure are in the [AWR Summary guide](OraLab_AwrSummary_en.html).
 - **Objects** — the tables of the executed plan, all their indexes (the ones the plan used are marked) and the statistics
   of the predicate columns: NDV, histogram, low and high values, compression, In-Memory, partitions. Views the SQL read
