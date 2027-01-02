@@ -32,7 +32,7 @@ on your PC.
 |---|---|
 | ![Bind Variables](screenshots/bind-variables.png) | ![SQL Monitor](screenshots/sql-monitor.png) |
 
-| Objects — views, tables, clusters, attribute clustering, zone maps, indexes, predicate columns, sequences | Plan Controls — SQL profiles, baselines and patches of the SQL_ID; a row opened to its SQL and plan |
+| Objects — views, tables, clusters, attribute clustering, zone maps, indexes, index efficiency, predicate columns, sequences | Plan Controls — SQL profiles, baselines and patches of the SQL_ID; a row opened to its SQL and plan |
 |---|---|
 | ![Objects](screenshots/objects.png) | ![Plan Controls](screenshots/plan-controls.png) |
 
@@ -117,6 +117,8 @@ The screenshots show test tables on a local test database.
   come first — nested ones indented, whether each was merged, and their definitions (1.2.10+). Tables in an index or hash
   cluster come with their cluster and cluster index, attribute clustering and zone maps are shown, and the sequences the SQL
   uses with their cache size (1.2.11+). For a statement that has not been run, they come from the estimated plan of `EXPLAIN PLAN` (1.4.4+).
+  For each index the plan used, how each key column was used and how efficient the scan and the table access were, and the
+  indexes not used, with the reason when it is certain (1.4.9+).
 - **Expanded SQL** — the SQL with its views expanded by `DBMS_UTILITY.EXPAND_SQL_TEXT`: the joins and filters hidden in views on one page (1.2.10+).
 - **Plan Controls** (1.3.9+) — the SQL profiles, SQL plan baselines and SQL patches on the SQL_ID of a tab, and what each
   cursor used and why the cursors were not shared (1.4.1+), with the hints of each under its table. Click a row to see its SQL and plan below it; type another SQL_ID
