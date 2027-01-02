@@ -49,9 +49,9 @@ OraLab은 단일 SQL 튜닝에 집중하기 위해 설계된 경량 데스크톱
 |---|---|
 | ![SQLID History](screenshots/sqlid-history.png) | ![SQLID History 추이](screenshots/sqlid-history-trend.png) |
 
-| AWR Summary — AWR 구간 하나로 보는 인스턴스 전체의 상태 |
-|---|
-| ![AWR Summary](screenshots/awr-summary.png) |
+| AWR Summary — AWR 구간 하나로 보는 인스턴스 전체의 상태 | AWR Summary — DML by Table, 테이블별 DML |
+|---|---|
+| ![AWR Summary](screenshots/awr-summary.png) | ![DML by Table](screenshots/awr-dml.png) |
 
 그림은 로컬 시험 DB 의 시험용 테이블입니다.
 
@@ -73,7 +73,7 @@ OraLab은 단일 SQL 튜닝에 집중하기 위해 설계된 경량 데스크톱
 - **SQLID → Tab** — 커서 캐시나 AWR의 SQL을 바인드 값과 함께 탭으로 즉시 가져옵니다. 바인드 값은 가장 오래 걸린 SQL Monitor 실행 → 커서 캐시 캡처(고른 child의 값이 비면 값이 있는 다른 child) → AWR 순으로 자동 탐색합니다. 가져온 탭은 실행하기 전에도 Summary에 그 SQL_ID의 계획마다 운영에서 실행된 숫자(QC가 끝난 시간 · QC와 모든 PX 서버의 DB time · 모든 노드 합의 자원량)를 보여 줍니다(1.2.4+). 실행마다 목록과, 커서 캐시에 없는 SQL은 AWR에서 읽은 같은 숫자도 보여 줍니다(1.2.5+). 원래 커서의 옵티마이저 환경(기본값이 아닌 것)은 Optimizer Env에 나옵니다(1.4.2+).
 - **Bind Variables** — 특정 SQL_ID에 기록된 바인드 값 묶음(SQL Monitor 실행·커서 캐시·AWR)을 콤보 박스로 골라 확인하고, 변수 선언 형태나 리터럴 치환 형태로 새 탭에 엽니다.
 - **SQLID History** — SQL_ID 하나가 AWR에 남긴 전체 이력을 별도 창에서 추적합니다. 실행 계획별 1회당 성적(최고·최저 성능 표시)과 처리한 행당 CPU·버퍼(1.4.7+), 스냅샷별 바인드 값, 계획이 바뀐 지점이 드러나는 추이 차트, ASH, 과거 SQL Monitor 리포트, 옵티마이저 환경, AWR SQL 리포트를 한곳에서 보며 전체를 Excel·PDF·HTML로 내보낼 수 있습니다. Plan Fix 기능은 AWR의 특정 계획을 Baseline으로 적재하는 스크립트를 생성해 줍니다.
-- **AWR Summary** (1.4.0+) — AWR 구간 하나로 인스턴스 전체의 상태를 봅니다. CPU · 메모리 · 대기 · 병렬 실행 · 핵심 비율을 카드 5개로 판정(OK · Warning · Critical)하고 차트와 Top SQL을 함께 보여 줍니다. Top SQL의 SQL_ID를 누르면 메인 창의 새 탭으로 열려 바로 튜닝을 이어 갈 수 있고(탭으로 연 적이 있는 SQL에는 ✓ 표시, 1.4.3+), 화면 전체를 차트가 살아 있는 HTML 파일 하나로 저장합니다. DB Time 차트(1.4.4+)나 다른 시간축 차트(1.4.5+)에서 구간을 드래그하면 그 구간의 Top SQL만 보여 줍니다. Top SQL의 시간과 읽은 양 옆에는 구간 전체에서 차지하는 비율도 나옵니다(1.4.6+). 맨 아래의 종합 결론은 DB time이 평소(앞 7일의 같은 시간대)의 몇 배인지와 그 원인을 시간대 · SQL_ID와 함께 보여 줍니다(1.4.10+). 지표마다의 계산식과 판정 기준은 [AWR Summary 설명서](OraLab_AwrSummary_kr.html)에 있습니다.
+- **AWR Summary** (1.4.0+) — AWR 구간 하나로 인스턴스 전체의 상태를 봅니다. CPU · 메모리 · 대기 · 병렬 실행 · 핵심 비율을 카드 5개로 판정(OK · Warning · Critical)하고 차트와 Top SQL을 함께 보여 줍니다. Top SQL의 SQL_ID를 누르면 메인 창의 새 탭으로 열려 바로 튜닝을 이어 갈 수 있고(탭으로 연 적이 있는 SQL에는 ✓ 표시, 1.4.3+), 화면 전체를 차트가 살아 있는 HTML 파일 하나로 저장합니다. DB Time 차트(1.4.4+)나 다른 시간축 차트(1.4.5+)에서 구간을 드래그하면 그 구간의 Top SQL만 보여 줍니다. Top SQL의 시간과 읽은 양 옆에는 구간 전체에서 차지하는 비율도 나옵니다(1.4.6+). 맨 아래의 종합 결론은 DB time이 평소(앞 7일의 같은 시간대)의 몇 배인지와 그 원인을 시간대 · SQL_ID와 함께 보여 줍니다(1.4.10+). Top SQL 아래의 DML by Table은 어느 테이블에 DML이 얼마나, 언제 얼마 동안 실행됐는지 보여 줍니다(1.4.11+). 지표마다의 계산식과 판정 기준은 [AWR Summary 설명서](OraLab_AwrSummary_kr.html)에 있습니다.
 - **Objects** — 실행된 계획에 등장하는 테이블과 그에 속한 모든 인덱스(계획이 실제 사용한 인덱스 표시), 그리고 조건절 컬럼의 통계(NDV, 히스토그램, Low/High, 압축, In-Memory, 파티션)를 한눈에 보여 줍니다. SQL이 읽은 View는 맨 위에 중첩 관계 · 병합 여부 · 정의와 함께 나옵니다(1.2.10+). Index Cluster · Hash Cluster에 든 테이블은 그 Cluster · Cluster Index와 함께, Attribute Clustering · Zone Map과 SQL이 쓰는 시퀀스(캐시 크기)도 나옵니다(1.2.11+). 아직 실행하지 않은 SQL은 `EXPLAIN PLAN`의 예상 계획으로 보여 줍니다(1.4.4+). 계획이 쓴 인덱스마다 키 컬럼의 쓰임과 스캔 · 테이블 접근 효율을 보여 주고, 쓰지 않은 인덱스는 분명한 이유가 있으면 함께 보여 줍니다(1.4.9+).
 - **Expanded SQL** — SQL이 읽은 View를 `DBMS_UTILITY.EXPAND_SQL_TEXT`로 풀어 View 안에 숨은 조인 · 조건을 SQL 한 장으로 보여 줍니다(1.2.10+).
 - **Plan Controls** (1.3.9+) — 현재 탭의 SQL_ID에 걸린 SQL Profile · SQL Plan Baseline · SQL Patch와 커서마다 실제로 쓴 것, 커서가 나뉜 이유(1.4.1+)를 보여 줍니다. 표마다 그 아래에 힌트를 보여 줍니다. 행을 누르면 그 아래에 SQL과 계획을 보여 주고, SQL_ID 칸에 다른 SQL_ID를 입력해 읽을 수도 있습니다(1.3.10+).

@@ -52,9 +52,9 @@ on your PC.
 |---|---|
 | ![SQLID History](screenshots/sqlid-history.png) | ![SQLID History trend](screenshots/sqlid-history-trend.png) |
 
-| AWR Summary — the whole instance over one AWR range |
-|---|
-| ![AWR Summary](screenshots/awr-summary.png) |
+| AWR Summary — the whole instance over one AWR range | AWR Summary — DML by Table |
+|---|---|
+| ![AWR Summary](screenshots/awr-summary.png) | ![DML by Table](screenshots/awr-dml.png) |
 
 The screenshots show test tables on a local test database.
 
@@ -111,7 +111,8 @@ The screenshots show test tables on a local test database.
   main window and tune it (one you have opened in a tab before is marked with ✓, 1.4.3+), or save the whole screen as one HTML file with live charts.
   Drag across the DB Time chart (1.4.4+) or any other time chart (1.4.5+) to see the Top SQL of that range only. Times and amounts read in Top SQL
   come with their share of the whole range (1.4.6+). The conclusion at the bottom shows how many times the usual DB time is (the same hours on the
-  previous 7 days) and what made it grow, with the time and SQL_IDs of each cause (1.4.10+). The formula and thresholds of every
+  previous 7 days) and what made it grow, with the time and SQL_IDs of each cause (1.4.10+). DML by Table, below Top SQL, shows which
+  tables the DML went to, how much there was, and when and for how long it ran (1.4.11+). The formula and thresholds of every
   figure are in the [AWR Summary guide](OraLab_AwrSummary_en.html).
 - **Objects** — the tables of the executed plan, all their indexes (the ones the plan used are marked) and the statistics
   of the predicate columns: NDV, histogram, low and high values, compression, In-Memory, partitions. Views the SQL read
