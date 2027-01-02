@@ -110,7 +110,8 @@ The screenshots show test tables on a local test database.
   and key ratios (OK, Warning, Critical), with charts and Top SQL. Click a SQL_ID in Top SQL to open it in a new tab of the
   main window and tune it (one you have opened in a tab before is marked with ✓, 1.4.3+), or save the whole screen as one HTML file with live charts.
   Drag across the DB Time chart (1.4.4+) or any other time chart (1.4.5+) to see the Top SQL of that range only. Times and amounts read in Top SQL
-  come with their share of the whole range (1.4.6+). The formula and thresholds of every
+  come with their share of the whole range (1.4.6+). The conclusion at the bottom shows how many times the usual DB time is (the same hours on the
+  previous 7 days) and what made it grow, with the time and SQL_IDs of each cause (1.4.10+). The formula and thresholds of every
   figure are in the [AWR Summary guide](OraLab_AwrSummary_en.html).
 - **Objects** — the tables of the executed plan, all their indexes (the ones the plan used are marked) and the statistics
   of the predicate columns: NDV, histogram, low and high values, compression, In-Memory, partitions. Views the SQL read
